@@ -131,7 +131,7 @@ PluginEditor::PluginEditor(juce::AudioProcessor& processor,
   presets_.setColour(juce::ComboBox::textColourId, text);
   addAndMakeVisible(presets_);
 
-  footer_.setText("G3X AUDIO   •   REAL-TIME PROCESSING   •   VST3", juce::dontSendNotification);
+  footer_.setText("G3X AUDIO   |   REAL-TIME PROCESSING   |   VST3", juce::dontSendNotification);
   footer_.setFont(juce::FontOptions{10.0f}.withStyle("Bold"));
   footer_.setColour(juce::Label::textColourId, accent);
   addAndMakeVisible(footer_);
@@ -145,6 +145,7 @@ PluginEditor::PluginEditor(juce::AudioProcessor& processor,
   viewport_.setScrollBarsShown(true, false);
   viewport_.setColour(juce::ScrollBar::thumbColourId, accent.withAlpha(0.7f));
   addAndMakeVisible(viewport_);
+  resized();
 }
 
 PluginEditor::~PluginEditor() = default;
