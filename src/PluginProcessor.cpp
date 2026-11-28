@@ -1,6 +1,7 @@
 #include "PluginProcessor.hpp"
 #include "PluginEditor.hpp"
 #include <array>
+#include <atomic>
 #include <memory>
 #include "ParameterIds.hpp"
 
@@ -52,15 +53,48 @@ void PluginProcessor::processBlock(juce::AudioBuffer<float>& buffer, juce::MidiB
 juce::AudioProcessorEditor* PluginProcessor::createEditor() {
   return new PluginEditor(*this, state_, getName(), "Tempo-synced echoes • feedback, tone and stereo movement");
 }
+const juce::String PluginProcessor::getProgramName(int index) {
+  static constexpr const char* names[] = {"Default", "Slap", "Ping Pong"};
+  return index >= 0 && index < 3 ? names[index] : juce::String{};
+}
+void PluginProcessor::setCurrentProgram(int index) {
+  if (index < 0 || index >= 3) return;
+  for (const auto* id : g3x::paramIds)
+    if (auto* parameter = state_.getParameter(id))
+      parameter->setValueNotifyingHost(parameter->getDefaultValue());
+  if (index == 1) {
+    if (auto* parameter = state_.getParameter("sync"))
+      parameter->setValueNotifyingHost(parameter->convertTo0to1(0.000000f));
+    if (auto* parameter = state_.getParameter("timeMs"))
+      parameter->setValueNotifyingHost(parameter->convertTo0to1(110.000000f));
+    if (auto* parameter = state_.getParameter("feedback"))
+      parameter->setValueNotifyingHost(parameter->convertTo0to1(0.160000f));
+    if (auto* parameter = state_.getParameter("mix"))
+      parameter->setValueNotifyingHost(parameter->convertTo0to1(0.240000f));
+  }
+  if (index == 2) {
+    if (auto* parameter = state_.getParameter("mode"))
+      parameter->setValueNotifyingHost(parameter->convertTo0to1(2.000000f));
+    if (auto* parameter = state_.getParameter("feedback"))
+      parameter->setValueNotifyingHost(parameter->convertTo0to1(0.480000f));
+    if (auto* parameter = state_.getParameter("mix"))
+      parameter->setValueNotifyingHost(parameter->convertTo0to1(0.400000f));
+  }
+  currentProgram_.store(index);
+}
 void PluginProcessor::getStateInformation(juce::MemoryBlock& dest) {
   auto snapshot = state_.copyState();
   snapshot.setProperty("stateVersion", 1, nullptr);
+  snapshot.setProperty("factoryProgram", currentProgram_.load(), nullptr);
   if (auto xml = snapshot.createXml()) copyXmlToBinary(*xml, dest);
 }
 void PluginProcessor::setStateInformation(const void* data, int size) {
   if (auto xml = getXmlFromBinary(data, size)) {
     auto tree = juce::ValueTree::fromXml(*xml);
-    if (tree.hasType(state_.state.getType())) state_.replaceState(tree);
+    if (tree.hasType(state_.state.getType())) {
+      currentProgram_.store(juce::jlimit(0, 2, static_cast<int>(tree.getProperty("factoryProgram", 0))));
+      state_.replaceState(tree);
+    }
   }
 }
 juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter() { return new PluginProcessor(); }

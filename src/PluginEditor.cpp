@@ -105,7 +105,7 @@ private:
 PluginEditor::PluginEditor(juce::AudioProcessor& processor,
                            juce::AudioProcessorValueTreeState& state,
                            juce::String productName, juce::String subtitle)
-  : AudioProcessorEditor(processor), state_(state) {
+  : AudioProcessorEditor(processor), processor_(processor), state_(state) {
   setResizable(true, true);
   setResizeLimits(620, 460, 1160, 900);
   setSize(900, 680);
@@ -119,6 +119,17 @@ PluginEditor::PluginEditor(juce::AudioProcessor& processor,
   subtitle_.setFont(juce::FontOptions{13.0f});
   subtitle_.setColour(juce::Label::textColourId, muted);
   addAndMakeVisible(subtitle_);
+
+  for (int i = 0; i < processor_.getNumPrograms(); ++i)
+    presets_.addItem(processor_.getProgramName(i), i + 1);
+  presets_.setName("Factory preset");
+  presets_.setTooltip("Choose a factory preset");
+  presets_.setWantsKeyboardFocus(true);
+  presets_.setSelectedId(processor_.getCurrentProgram() + 1, juce::dontSendNotification);
+  presets_.onChange = [this] { processor_.setCurrentProgram(presets_.getSelectedId() - 1); };
+  presets_.setColour(juce::ComboBox::backgroundColourId, background);
+  presets_.setColour(juce::ComboBox::textColourId, text);
+  addAndMakeVisible(presets_);
 
   footer_.setText("G3X AUDIO   •   REAL-TIME PROCESSING   •   VST3", juce::dontSendNotification);
   footer_.setFont(juce::FontOptions{10.0f}.withStyle("Bold"));
@@ -149,6 +160,7 @@ void PluginEditor::resized() {
   area.removeFromTop(4);
   title_.setBounds(area.removeFromTop(38));
   subtitle_.setBounds(area.removeFromTop(25));
+  presets_.setBounds(area.removeFromTop(30).removeFromRight(220));
   area.removeFromTop(10);
   footer_.setBounds(area.removeFromBottom(22));
   area.removeFromBottom(8);

@@ -14,7 +14,9 @@ public:
 
 private:
   class ParameterRow;
+  juce::AudioProcessor& processor_;
   juce::AudioProcessorValueTreeState& state_;
+  juce::ComboBox presets_;
   juce::Label title_;
   juce::Label subtitle_;
   juce::Label footer_;
