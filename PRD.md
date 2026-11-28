@@ -3,7 +3,7 @@
 | Campo | Definição |
 | --- | --- |
 | Versão | 0.1.0 |
-| Status | M0 — proposta para desenvolvimento |
+| Status | Protótipo funcional; validação e preparação para beta em andamento |
 | Target | C++20, JUCE com versão fixada, CMake |
 | Entrega inicial | VST3 64-bit Windows; Standalone e Linux para desenvolvimento |
 
