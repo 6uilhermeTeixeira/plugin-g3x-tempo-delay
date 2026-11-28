@@ -97,6 +97,6 @@ Consultadas em 28 de novembro de 2026.
 
 - Três programas: Default e dois presets G3X documentados no [contrato de parâmetros](docs/PARAMETER_CONTRACT.md).
 - Latência declarada: 0 samples. O alinhamento deve continuar correto em todos os modos.
-- Meta provisória de motor DSP nesta VM: até 5% de um núcleo na varredura Release de 44,1/48/96 kHz, 64/256/1024 amostras e mono/estéreo. Pior caso medido: 0.77%.
+- Meta provisória de motor DSP nesta VM: até 5% de um núcleo na varredura Release de 44,1/48/96 kHz, 64/256/1024 amostras e mono/estéreo. Pior caso medido: 0.95%.
 - Gates de formato: CTest Debug/Release, pluginval strictness 5, Steinberg Validator e CI Windows Release.
 - Validação em FL Studio, escuta e revisão manual da interface permanecem necessárias para distribuição beta.

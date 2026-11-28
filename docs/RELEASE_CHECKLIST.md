@@ -9,7 +9,7 @@
 ## DSP e integração
 
 - [x] Executar CTest Linux Debug.
-- [ ] Completar todos os sinais específicos do PRD; varredura automatizada cobre silêncio, impulso, DC, seno, NaN/Inf e mono/estéreo.
+- [ ] Completar todos os sinais específicos do PRD; varredura automatizada cobre silêncio, impulso, DC, seno, ruído, extremos, NaN/Inf, parâmetros finitos fora da faixa e mono/estéreo.
 - [ ] Confirmar ausência de alocação, locks e I/O no callback.
 - [ ] Testar automação, bypass, presets, estado e transições de host.
 - [ ] Medir latência, alinhamento dry/wet, CPU e memória nos modos e taxas previstos.
