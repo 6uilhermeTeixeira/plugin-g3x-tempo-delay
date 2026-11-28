@@ -22,7 +22,9 @@
 - [x] Arquivar SHA-256 do pacote Windows e Linux em `docs/validation/2026-11-28/PACKAGE_CHECKSUMS.md`.
 - [ ] Validar instalação e descoberta no FL Studio Windows x64.
 - [ ] Testar 44,1/48/96 kHz, buffers 64/256/1024, automação, mono/estéreo e salvar/reabrir sessão.
-- [ ] Validar HiDPI, redimensionamento, teclado, foco e nomes acessíveis.
+- [x] Abrir e inspecionar visualmente o Standalone Linux no tamanho padrão; captura em `docs/validation/2026-11-28/`.
+- [ ] Reduzir as casas decimais mostradas nos campos numéricos.
+- [ ] Validar HiDPI real, redimensionamento mínimo, teclado, foco e leitor de tela.
 - [x] Rodar pluginval strictness 5 e Steinberg VST3 Validator; guardar logs em `docs/validation/2026-11-28/`.
 - [ ] Documentar escuta nivelada, limitações, changelog e pacote beta.
 

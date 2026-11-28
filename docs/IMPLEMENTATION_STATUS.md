@@ -27,3 +27,5 @@
 O beta ainda não está pronto para distribuição; ver o [checklist](RELEASE_CHECKLIST.md) para os itens humanos e de produto restantes.
 
 Ver também o [contrato de parâmetros](PARAMETER_CONTRACT.md).
+
+Revisão visual em Linux: [captura e achados](validation/2026-11-28/UI_REVIEW.md). Escuta nivelada: [roteiro](validation/2026-11-28/LISTENING_PROTOCOL.md).
