@@ -24,7 +24,7 @@ if(G3X_BUILD_PLUGIN)
     FORMATS VST3 Standalone PRODUCT_NAME "G3X Tempo Delay"
     IS_SYNTH FALSE NEEDS_MIDI_INPUT FALSE NEEDS_MIDI_OUTPUT FALSE
     IS_MIDI_EFFECT FALSE COPY_PLUGIN_AFTER_BUILD FALSE)
-  target_sources(G3XTempoDelay PRIVATE src/PluginProcessor.cpp src/PluginProcessor.hpp)
+  target_sources(G3XTempoDelay PRIVATE src/PluginProcessor.cpp src/PluginProcessor.hpp src/PluginEditor.cpp src/PluginEditor.hpp)
   target_include_directories(G3XTempoDelay PRIVATE src)
   target_compile_definitions(G3XTempoDelay PUBLIC
     JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0)
