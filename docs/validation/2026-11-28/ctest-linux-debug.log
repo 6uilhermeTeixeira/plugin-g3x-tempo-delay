@@ -1,7 +1,9 @@
 Test project /home/ai-agent/plugins-audio/plugin-g3x-tempo-delay/build-dsp
-    Start 1: G3XTempoDelayDSP
-1/1 Test #1: G3XTempoDelayDSP .................   Passed    0.01 sec
+    Start 1: tempodelaySweep
+1/2 Test #1: tempodelaySweep ..................   Passed    0.67 sec
+    Start 2: G3XTempoDelayDSP
+2/2 Test #2: G3XTempoDelayDSP .................   Passed    0.01 sec
 
-100% tests passed, 0 tests failed out of 1
+100% tests passed, 0 tests failed out of 2
 
-Total Test time (real) =   0.01 sec
+Total Test time (real) =   0.68 sec

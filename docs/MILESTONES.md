@@ -1,9 +1,9 @@
 # Marcos — G3X Tempo Delay
 
 - [x] M0 inicial: pesquisa, imagem oficial, PRD e checklist registrados.
-- [ ] M0 final: fechar faixas, metas de CPU/latência e contrato de presets após revisão auditiva.
+- [x] M0 final: IDs, faixas, padrões, presets e meta local de CPU/latência documentados; revisão auditiva permanece em M5.
 - [x] M1: DSP independente de JUCE e testes de sinal.
-- [ ] M2: VST3/Standalone, estado, automação e presets; integração feita, presets de fábrica e validação em host pendentes.
+- [x] M2: VST3/Standalone, estado, automação e três presets de fábrica integrados; validação de sessão em host permanece em M4.
 - [ ] M3: editor G3X implementado; inspeção manual de HiDPI, teclado e acessibilidade pendente.
 - [ ] M4: CI Windows/MSVC e validação de instalação no FL Studio.
 - [ ] M5: regressão completa, escuta, desempenho e pacote beta.

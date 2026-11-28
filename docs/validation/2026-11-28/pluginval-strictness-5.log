@@ -1,5 +1,5 @@
 Started validating: /home/ai-agent/plugins-audio/plugin-g3x-tempo-delay/build-validation/G3XTempoDelay_artefacts/MinSizeRel/VST3/G3X Tempo Delay.vst3
-Random seed: 0x162b010
+Random seed: 0x5f186fc
 Validation started
 Strictness level: 5
 -----------------------------------------------------------------
@@ -27,8 +27,10 @@ Reported taillength: 4
 Completed tests in pluginval / Plugin info
 -----------------------------------------------------------------
 Starting tests in: pluginval / Plugin programs...
-Num programs: 0
+Num programs: 3
 All program names checked
+
+Changing program
 Completed tests in pluginval / Plugin programs
 -----------------------------------------------------------------
 Starting tests in: pluginval / Editor...
